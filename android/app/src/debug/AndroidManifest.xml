@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Solo en builds debug: permite http:// hacia un backend de prueba en la red local. Con Tailscale Funnel se usa https. -->
+    <application android:usesCleartextTraffic="true" />
+</manifest>

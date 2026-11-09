@@ -1,0 +1,450 @@
+{
+ "bulletin": {
+  "number": 829,
+  "epidemiologicalWeek": 39,
+  "title": "BEN 829 · SE 39",
+  "period": "27 de septiembre al 3 de octubre de 2026",
+  "season": "2026/2027",
+  "seasonWeeks": "SE 31–39/2026",
+  "publishedAt": "2026-10-15",
+  "url": "https://www.argentina.gob.ar/sites/default/files/2026/10/ben-829_se_39_15102026.pdf"
+ },
+ "data": {
+  "dengue": {
+   "confirmed": 4,
+   "probable": 9,
+   "discarded": 595,
+   "underStudy": 391,
+   "notified": 999,
+   "provinces": [
+    {
+     "name": "Buenos Aires",
+     "confirmed": 3,
+     "probable": 2,
+     "discarded": 30,
+     "underStudy": 46,
+     "notified": 81
+    },
+    {
+     "name": "Ciudad Autónoma de Buenos Aires",
+     "confirmed": 1,
+     "probable": 0,
+     "discarded": 6,
+     "underStudy": 16,
+     "notified": 23
+    },
+    {
+     "name": "Córdoba",
+     "confirmed": 0,
+     "probable": 0,
+     "discarded": 10,
+     "underStudy": 29,
+     "notified": 39
+    },
+    {
+     "name": "Entre Ríos",
+     "confirmed": 0,
+     "probable": 0,
+     "discarded": 14,
+     "underStudy": 9,
+     "notified": 23
+    },
+    {
+     "name": "Santa Fe",
+     "confirmed": 0,
+     "probable": 0,
+     "discarded": 32,
+     "underStudy": 35,
+     "notified": 67
+    },
+    {
+     "name": "Mendoza",
+     "confirmed": 0,
+     "probable": 0,
+     "discarded": 0,
+     "underStudy": 1,
+     "notified": 1
+    },
+    {
+     "name": "San Juan",
+     "confirmed": 0,
+     "probable": 0,
+     "discarded": 1,
+     "underStudy": 0,
+     "notified": 1
+    },
+    {
+     "name": "San Luis",
+     "confirmed": 0,
+     "probable": 0,
+     "discarded": 3,
+     "underStudy": 1,
+     "notified": 4
+    },
+    {
+     "name": "Chaco",
+     "confirmed": 0,
+     "probable": 0,
+     "discarded": 4,
+     "underStudy": 36,
+     "notified": 40
+    },
+    {
+     "name": "Corrientes",
+     "confirmed": 0,
+     "probable": 2,
+     "discarded": 4,
+     "underStudy": 7,
+     "notified": 13
+    },
+    {
+     "name": "Formosa",
+     "confirmed": 0,
+     "probable": 0,
+     "discarded": 385,
+     "underStudy": 0,
+     "notified": 385
+    },
+    {
+     "name": "Misiones",
+     "confirmed": 0,
+     "probable": 0,
+     "discarded": 48,
+     "underStudy": 0,
+     "notified": 48
+    },
+    {
+     "name": "Catamarca",
+     "confirmed": 0,
+     "probable": 0,
+     "discarded": 0,
+     "underStudy": 4,
+     "notified": 4
+    },
+    {
+     "name": "Jujuy",
+     "confirmed": 0,
+     "probable": 0,
+     "discarded": 29,
+     "underStudy": 15,
+     "notified": 44
+    },
+    {
+     "name": "La Rioja",
+     "confirmed": 0,
+     "probable": 0,
+     "discarded": 1,
+     "underStudy": 11,
+     "notified": 12
+    },
+    {
+     "name": "Salta",
+     "confirmed": 0,
+     "probable": 3,
+     "discarded": 21,
+     "underStudy": 74,
+     "notified": 98
+    },
+    {
+     "name": "Santiago del Estero",
+     "confirmed": 0,
+     "probable": 0,
+     "discarded": 1,
+     "underStudy": 27,
+     "notified": 28
+    },
+    {
+     "name": "Tucumán",
+     "confirmed": 0,
+     "probable": 0,
+     "discarded": 0,
+     "underStudy": 76,
+     "notified": 76
+    },
+    {
+     "name": "Chubut",
+     "confirmed": 0,
+     "probable": 0,
+     "discarded": 2,
+     "underStudy": 1,
+     "notified": 3
+    },
+    {
+     "name": "La Pampa",
+     "confirmed": 0,
+     "probable": 0,
+     "discarded": 1,
+     "underStudy": 3,
+     "notified": 4
+    },
+    {
+     "name": "Neuquén",
+     "confirmed": 0,
+     "probable": 1,
+     "discarded": 0,
+     "underStudy": 0,
+     "notified": 1
+    },
+    {
+     "name": "Río Negro",
+     "confirmed": 0,
+     "probable": 0,
+     "discarded": 0,
+     "underStudy": 0,
+     "notified": 0
+    },
+    {
+     "name": "Santa Cruz",
+     "confirmed": 0,
+     "probable": 1,
+     "discarded": 3,
+     "underStudy": 0,
+     "notified": 4
+    },
+    {
+     "name": "Tierra del Fuego",
+     "confirmed": 0,
+     "probable": 0,
+     "discarded": 0,
+     "underStudy": 0,
+     "notified": 0
+    }
+   ]
+  },
+  "chikungunya": {
+   "confirmed": 1,
+   "probable": 4,
+   "discarded": 44,
+   "underStudy": 184,
+   "notified": 233,
+   "provinces": [
+    {
+     "name": "Buenos Aires",
+     "confirmed": 0,
+     "probable": 0,
+     "discarded": 5,
+     "underStudy": 4,
+     "notified": 9
+    },
+    {
+     "name": "Ciudad Autónoma de Buenos Aires",
+     "confirmed": 0,
+     "probable": 0,
+     "discarded": 0,
+     "underStudy": 1,
+     "notified": 1
+    },
+    {
+     "name": "Córdoba",
+     "confirmed": 0,
+     "probable": 0,
+     "discarded": 0,
+     "underStudy": 25,
+     "notified": 25
+    },
+    {
+     "name": "Entre Ríos",
+     "confirmed": 0,
+     "probable": 0,
+     "discarded": 0,
+     "underStudy": 1,
+     "notified": 1
+    },
+    {
+     "name": "Santa Fe",
+     "confirmed": 0,
+     "probable": 0,
+     "discarded": 0,
+     "underStudy": 5,
+     "notified": 5
+    },
+    {
+     "name": "Mendoza",
+     "confirmed": 0,
+     "probable": 0,
+     "discarded": 0,
+     "underStudy": 0,
+     "notified": 0
+    },
+    {
+     "name": "San Juan",
+     "confirmed": 0,
+     "probable": 0,
+     "discarded": 0,
+     "underStudy": 0,
+     "notified": 0
+    },
+    {
+     "name": "San Luis",
+     "confirmed": 0,
+     "probable": 0,
+     "discarded": 0,
+     "underStudy": 0,
+     "notified": 0
+    },
+    {
+     "name": "Chaco",
+     "confirmed": 0,
+     "probable": 0,
+     "discarded": 0,
+     "underStudy": 15,
+     "notified": 15
+    },
+    {
+     "name": "Corrientes",
+     "confirmed": 0,
+     "probable": 0,
+     "discarded": 0,
+     "underStudy": 1,
+     "notified": 1
+    },
+    {
+     "name": "Formosa",
+     "confirmed": 0,
+     "probable": 0,
+     "discarded": 0,
+     "underStudy": 1,
+     "notified": 1
+    },
+    {
+     "name": "Misiones",
+     "confirmed": 0,
+     "probable": 0,
+     "discarded": 3,
+     "underStudy": 0,
+     "notified": 3
+    },
+    {
+     "name": "Catamarca",
+     "confirmed": 0,
+     "probable": 0,
+     "discarded": 0,
+     "underStudy": 2,
+     "notified": 2
+    },
+    {
+     "name": "Jujuy",
+     "confirmed": 0,
+     "probable": 0,
+     "discarded": 20,
+     "underStudy": 7,
+     "notified": 27
+    },
+    {
+     "name": "La Rioja",
+     "confirmed": 0,
+     "probable": 0,
+     "discarded": 0,
+     "underStudy": 0,
+     "notified": 0
+    },
+    {
+     "name": "Salta",
+     "confirmed": 1,
+     "probable": 4,
+     "discarded": 16,
+     "underStudy": 54,
+     "notified": 75
+    },
+    {
+     "name": "Santiago del Estero",
+     "confirmed": 0,
+     "probable": 0,
+     "discarded": 0,
+     "underStudy": 6,
+     "notified": 6
+    },
+    {
+     "name": "Tucumán",
+     "confirmed": 0,
+     "probable": 0,
+     "discarded": 0,
+     "underStudy": 62,
+     "notified": 62
+    },
+    {
+     "name": "Chubut",
+     "confirmed": 0,
+     "probable": 0,
+     "discarded": 0,
+     "underStudy": 0,
+     "notified": 0
+    },
+    {
+     "name": "La Pampa",
+     "confirmed": 0,
+     "probable": 0,
+     "discarded": 0,
+     "underStudy": 0,
+     "notified": 0
+    },
+    {
+     "name": "Neuquén",
+     "confirmed": 0,
+     "probable": 0,
+     "discarded": 0,
+     "underStudy": 0,
+     "notified": 0
+    },
+    {
+     "name": "Río Negro",
+     "confirmed": 0,
+     "probable": 0,
+     "discarded": 0,
+     "underStudy": 0,
+     "notified": 0
+    },
+    {
+     "name": "Santa Cruz",
+     "confirmed": 0,
+     "probable": 0,
+     "discarded": 0,
+     "underStudy": 0,
+     "notified": 0
+    },
+    {
+     "name": "Tierra del Fuego",
+     "confirmed": 0,
+     "probable": 0,
+     "discarded": 0,
+     "underStudy": 0,
+     "notified": 0
+    }
+   ]
+  },
+  "otherArboviruses": [
+   {
+    "key": "encefalitisSanLuis",
+    "name": "Encefalitis de San Luis",
+    "investigated": 56,
+    "outcome": "negativos"
+   },
+   {
+    "key": "niloOccidental",
+    "name": "Fiebre del Nilo Occidental",
+    "investigated": 12,
+    "outcome": "negativos"
+   },
+   {
+    "key": "oropouche",
+    "name": "Fiebre de Oropouche",
+    "investigated": 16,
+    "outcome": "sin positivos"
+   },
+   {
+    "key": "zika",
+    "name": "Virus Zika",
+    "investigated": 50,
+    "outcome": "negativos"
+   },
+   {
+    "key": "fiebreAmarilla",
+    "name": "Fiebre amarilla",
+    "investigated": 1,
+    "outcome": "en estudio"
+   }
+  ]
+ },
+ "source": "https://www.argentina.gob.ar/salud/boletin-epidemiologico-nacional/boletines-2026",
+ "retrievedAt": null
+}

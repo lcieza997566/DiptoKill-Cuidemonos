@@ -1,0 +1,95 @@
+{
+  "_nota": "Catálogo editable sin tocar código. Precios en pesos argentinos. 'list_price' solo se muestra en la app si show_list_price es true: confirmar que el precio de referencia se haya cobrado realmente antes de mostrarlo tachado.",
+  "show_list_price": false,
+  "free_shipping_over": 45000,
+  "shipping": {
+    "caba_gba": 3900,
+    "interior": 5900
+  },
+  "transfer_discount_pct": 15,
+  "products": [
+    {
+      "id": "diptokill-30ml-individual",
+      "name": "DiptoKill-Bt® Gotero 30 cc",
+      "tagline": "Insecticida biológico para larvas de mosquitos, listo para usar",
+      "badge": "Uso doméstico",
+      "bottles": 1,
+      "price": 10430,
+      "list_price": 12250,
+      "free_shipping": false,
+      "in_stock": true,
+      "hero": true,
+      "recommended_for": "Departamentos con balcón, terrazas, patios y jardines urbanos",
+      "features": [
+        "Bacillus thuringiensis israelensis (Bti) 0,6 %",
+        "Producto listo para usar: agitar antes de usar",
+        "Dosis de rótulo: de 2 a 4 cm³ por cada 10 m² (40 a 80 gotas por 10 m²)",
+        "Eficaz contra la larva de Aedes aegypti",
+        "Venta libre. Industria Argentina"
+      ],
+      "counts_for_planner": true
+    },
+    {
+      "id": "pack-duo-hogar",
+      "name": "Pack Dúo Hogar (2 × 30 cc)",
+      "tagline": "Para casas con jardín, patio, varias macetas y canaletas",
+      "badge": "Más elegido",
+      "bottles": 2,
+      "price": 17710,
+      "list_price": 20860,
+      "free_shipping": false,
+      "in_stock": true,
+      "hero": false,
+      "recommended_for": "Casas con jardín, terrazas amplias y fondos",
+      "features": [
+        "2 frascos de 30 cc con gotero",
+        "Alcanza para una temporada de aplicaciones en un hogar típico (ver calculadora)",
+        "Se puede compartir con un vecino"
+      ],
+      "counts_for_planner": true
+    },
+    {
+      "id": "pack-vecinal-consorcio",
+      "name": "Pack Consorcio y Comunitario (5 × 30 cc)",
+      "tagline": "Para edificios, consorcios, clubes y manzanas barriales",
+      "badge": "Envío gratis",
+      "bottles": 5,
+      "price": 39060,
+      "list_price": 52150,
+      "free_shipping": true,
+      "in_stock": true,
+      "hero": false,
+      "recommended_for": "Edificios, countries, escuelas y complejos deportivos",
+      "features": [
+        "5 frascos de 30 cc para repartir entre unidades y áreas comunes",
+        "Envío gratis a todo el país",
+        "El costo por frasco más bajo"
+      ],
+      "counts_for_planner": true
+    },
+    {
+      "id": "kit-barrera-integral",
+      "name": "Kit Integral (DiptoKill-Bt® 30 cc + Repelente 125 cc)",
+      "tagline": "Control de larvas en el agua + repelente para la piel",
+      "badge": "Kit completo",
+      "bottles": 1,
+      "price": 15330,
+      "list_price": 18200,
+      "free_shipping": false,
+      "in_stock": true,
+      "hero": false,
+      "recommended_for": "Familias que quieren cubrir el agua y la piel",
+      "features": [
+        "1 gotero DiptoKill-Bt® 30 cc",
+        "1 repelente 125 cc en spray"
+      ],
+      "counts_for_planner": false
+    }
+  ],
+  "_pendiente_de_revision": [
+    "Afirmaciones que figuran en la tienda web pero NO en el rótulo: 'muerte larvaria entre 8 y 24 horas', 'eficaz contra cepas resistentes a permetrina (V410L)'. No se incluyen hasta validarlas con el respaldo técnico/regulatorio.",
+    "Dosis: la tienda web dice '2 a 3 cm³ por 10 m² (40 a 60 gotas)'; el rótulo dice '2 a 4 cm³ por cada 10 m² (40 a 80 gotas)'. Se usa el rótulo.",
+    "RNE: el rótulo impreso dice 020046936 y el certificado RNE del repositorio dice 020046396."
+  ],
+  "_nota_envio": "Todos los pedidos se despachan por Correo Argentino (cuenta Paq.ar de Laboratorios Pincen S.A.). No hay retiro en el laboratorio."
+}

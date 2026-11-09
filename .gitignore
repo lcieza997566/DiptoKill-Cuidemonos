@@ -1,0 +1,32 @@
+.env
+*.db
+backups/
+.venv/
+__pycache__/
+*.pyc
+build/
+.gradle/
+local.properties
+.idea/
+*.iml
+# --- Seguridad: credenciales y claves ---
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+*.keystore
+credentials.json
+google-services.json
+
+# --- Bases de datos y datos locales ---
+*.sqlite
+*.sqlite3
+*.db-journal
+
+# --- Archivos temporales ---
+*.log
+.DS_Store
+Thumbs.db
