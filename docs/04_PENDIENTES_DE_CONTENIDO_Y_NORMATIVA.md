@@ -6,8 +6,8 @@ Surgieron al comparar el rótulo (MARBETE_DIPTOKILL-BT.jpeg) con la tienda web y
 - **Correcto: RNE 020046396** (certificado y textos de la tienda web).
 - El rótulo impreso dice **020046936**; corregirlo en la próxima impresión. Si hay ejemplares impresos, revisar con el área regulatoria.
 
-## 2. Certificado de RNE vigente
-La imagen del certificado que muestra la tienda indica una inscripción de 2010 con vencimiento el 3 de febrero de 2015. **Confirmar que existe un certificado vigente y mostrar ese** antes de enviar a revisión.
+## 2. Certificado de RNE vigente (confirmado 20/12/2026)
+La imagen del certificado que muestra la tienda indica una inscripción de 2010 con vencimiento el 3 de febrero de 2015. El usuario **confirmó que existe un certificado vigente posterior a 2015**; actualizar la imagen pública de la tienda con ese certificado antes de enviar a revisión.
 
 ## 3. Dosis y frecuencia (confirmado 20/12/2026)
 - Se mantiene la dosis del **rótulo**: **2 a 4 cm³ por cada 10 m²** (40 a 80 gotas por 10 m²).
@@ -35,4 +35,4 @@ La tienda muestra un precio «anterior» (por ejemplo $12.250 en el gotero) y un
 - Apps de salud: Google Play pide la declaración de apps de salud y revisa las afirmaciones médicas. El tablero cita la fuente (BEN) y aclara que no reemplaza la consulta médica.
 - Evitar «previene el dengue» o «cura»: el producto controla **larvas** de mosquito.
 - Declaración de recursos de IA en la ficha: **«No etiquetar recursos»** (los assets se generaron por código con PIL; sin IA generativa).
-- **Antes de enviar a revisión:** confirmar vigencia del certificado RNE (punto 2), recapturar las capturas desde el build release sin el botón «Servidor», completar el despliegue del backend actualizado con Mercado Pago y la prueba cerrada (12 testers × 14 días).
+- **Antes de enviar a revisión:** actualizar la imagen pública del certificado RNE vigente (confirmado por el usuario), recapturar las capturas desde el build release sin el botón «Servidor», completar el despliegue del backend actualizado con Mercado Pago y la prueba cerrada (12 testers × 14 días).
