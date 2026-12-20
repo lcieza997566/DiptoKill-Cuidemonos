@@ -1,5 +1,6 @@
 package ar.com.diptokill.cuidemonos.ui
 
+import ar.com.diptokill.cuidemonos.BuildConfig
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -44,7 +45,7 @@ fun DiptokillApp(vm: AppViewModel = viewModel()) {
         if (!vm.back()) vm.go(Screen.HOME)
     }
 
-    if (state.showSettings) {
+    if (BuildConfig.DEBUG && state.showSettings) {
         ConnectionDialog(
             onSaved = { vm.showSettings(false); vm.loadCatalog(); vm.loadDashboard(refresh = false) },
             onDismiss = { vm.showSettings(false) },
@@ -56,7 +57,9 @@ fun DiptokillApp(vm: AppViewModel = viewModel()) {
             TopAppBar(
                 title = { Text("DiptoKill", style = MaterialTheme.typography.titleLarge) },
                 actions = {
-                    TextButton(onClick = { vm.showSettings(true) }) { Text("Servidor", color = MaterialTheme.colorScheme.onPrimary) }
+                    if (BuildConfig.DEBUG) {
+                        TextButton(onClick = { vm.showSettings(true) }) { Text("Servidor", color = MaterialTheme.colorScheme.onPrimary) }
+                    }
                     TextButton(onClick = { vm.push(Screen.CART) }) {
                         Text("🛒 ${state.cartCount}", color = MaterialTheme.colorScheme.onPrimary)
                     }

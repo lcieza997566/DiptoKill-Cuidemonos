@@ -18,6 +18,8 @@ local.properties
 *.pfx
 *.jks
 *.keystore
+keystore.properties
+release.properties
 credentials.json
 google-services.json
 

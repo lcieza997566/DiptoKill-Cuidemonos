@@ -48,9 +48,7 @@ Notas sobre el texto:
 Capturas: `01-inicio` (Inicio), `02-tienda` (Tienda), `03-calculadora` (Calculadora con recomendación),
 `04-tablero` (Tablero BEN), `05-producto` (detalle Gotero 30 cc), `06-carrito` (carrito con envío y total).
 
-> Las capturas se tomaron del build debug contra un backend local y muestran el botón «Servidor» de
-> configuración (solo debug). En el build release ese botón se oculta; antes de enviar a revisión se
-> recapturan desde el APK/AAB release para que la ficha muestre la UI final.
+> **Actualizado 20/12/2026:** las 6 capturas y el gráfico destacado se regeneraron desde el **APK release v1.0.0 (versionCode 2)** conectado al backend de producción (`https://pincen2.taila4ec5e.ts.net`), sin el botón «Servidor». `python store/make_assets.py` regenera ícono y gráfico destacado usando `01-inicio.png` como mockup.
 
 ## Páginas legales (`site/`)
 - `site/privacidad.html` — Política de Privacidad.
@@ -71,4 +69,4 @@ Capturas: `01-inicio` (Inicio), `02-tienda` (Tienda), `03-calculadora` (Calculad
 ## Estado en Play Console (20/12/2026)
 - **Seguridad de los datos**: los 5 pasos completados y guardados como **borrador** (8 tipos: Nombre, Email, Dirección, Número de teléfono, Otra información, Historial de compras, Interacciones con la aplicación, IDs de dispositivo o de otro tipo; todos «Se recogen», no se comparten, no temporales, necesarios).
 - **Ficha de Play Store predeterminada (es-419)**: textos cargados (27/30, 79/80, 1522/4000), declaración de recursos de IA «No etiquetar recursos», ícono `store/icon-512.png`, gráfico destacado `store/feature-graphic-1024x500.png` y 6 capturas de teléfono (1080×1920). **Guardada como borrador**, sin enviar a revisión.
-- Las capturas actuales son del build debug (muestran «Servidor»): recapturar en release antes de revisar.
+- Las capturas actuales son del APK release v1.0.0 (20/12/2026, sin «Servidor»), con el gráfico destacado regenerado. **Pendiente:** subirlas a la ficha en Play Console (hoy tiene las del build debug) antes de enviar a revisión.

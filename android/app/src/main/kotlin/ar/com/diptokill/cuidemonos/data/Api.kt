@@ -1,5 +1,6 @@
 package ar.com.diptokill.cuidemonos.data
 
+import ar.com.diptokill.cuidemonos.BuildConfig
 import ar.com.diptokill.domain.DengueTotals
 import ar.com.diptokill.domain.ProvinceCases
 import java.net.HttpURLConnection
@@ -22,7 +23,7 @@ object Api {
 
     private fun call(method: String, path: String, body: JSONObject? = null, extraHeaders: Map<String, String> = emptyMap(), readTimeoutMs: Int = 30_000): Reply {
         val base = baseUrl()
-        if (base.isBlank()) throw ApiException("Falta configurar el servidor. Tocá «Servidor» arriba.")
+        if (base.isBlank()) throw ApiException(if (BuildConfig.DEBUG) "Falta configurar el servidor. Tocá «Servidor» arriba." else "No se pudo conectar con el servidor.")
         val conn = URL("$base$path").openConnection() as HttpURLConnection
         try {
             conn.requestMethod = method
@@ -60,7 +61,7 @@ object Api {
     private fun failure(reply: Reply): ApiException {
         val json = runCatching { JSONObject(reply.text) }.getOrNull()
         val detail = json?.opt("detail")
-        if (reply.code == 401) return ApiException("La clave de la aplicación no es válida. Revisá «Servidor».")
+        if (reply.code == 401) return ApiException(if (BuildConfig.DEBUG) "La clave de la aplicación no es válida. Revisá «Servidor»." else "La aplicación no pudo autenticarse con el servidor.")
         if (detail is JSONObject) {
             val errs = detail.optJSONObject("errors")
             val map: Map<String, String> = if (errs == null) emptyMap() else errs.keys().asSequence().associateWith { errs.optString(it) }

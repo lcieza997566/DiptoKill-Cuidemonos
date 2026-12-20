@@ -1,13 +1,14 @@
 package ar.com.diptokill.cuidemonos
 
 /**
- * Configuración de desarrollo. Todo lo que figure aquí puede extraerse del APK: no poner secretos del INPI, Mercado Pago
- * ni WhatsApp. La dirección y la clave también pueden cargarse desde la app (botón "Servidor") y quedan en el teléfono.
+ * Configuración embebida en el build. En release, la URL y la APP_API_KEY salen de BuildConfig (android/release.properties,
+ * ignorado por git). Todo lo que figure en el APK puede extraerse: no poner secretos de Mercado Pago, WhatsApp ni administración.
+ * En debug quedan vacías y se cargan desde la app con el botón "Servidor".
  */
 object AppConfig {
-    /** URL pública del backend, por ejemplo "https://mi-notebook.tail1234.ts.net" (Tailscale Funnel). */
-    const val BACKEND_URL = ""
+    /** URL pública del backend, por ejemplo "https://pincen2.taila4ec5e.ts.net". */
+    const val BACKEND_URL = BuildConfig.BACKEND_URL
 
     /** Clave que el backend espera en X-API-Key (APP_API_KEY del .env del backend). */
-    const val API_KEY = ""
+    const val API_KEY = BuildConfig.API_KEY
 }

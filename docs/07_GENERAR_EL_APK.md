@@ -20,4 +20,21 @@ También corre solo cada vez que se sube un cambio dentro de `android/`. Para re
 3. En Samsung, si el **Bloqueador automático** está activo, bloquea esa instalación: Ajustes → Seguridad y privacidad → Bloqueador automático → desactivarlo mientras instalás.
 4. Abrir **DiptoKill-Cuidémonos del Dengue** → botón **Servidor** → URL pública de Tailscale Funnel y `APP_API_KEY` → Probar conexión.
 
-El APK de depuración usa el identificador `ar.com.diptokill.cuidemonos.debug`, así que convive con una versión futura de producción. Para Google Play hace falta un paquete firmado (AAB) con una clave de carga propia: se prepara más adelante.
+El APK de depuración usa el identificador `ar.com.diptokill.cuidemonos.debug` y muestra el botón **Servidor** para cargar la URL y la clave. Convive con la versión de producción, que usa `ar.com.diptokill.cuidemonos`.
+
+## Compilar release (AAB firmado para Google Play)
+La firma y la configuración de producción **no están en git** (ver `.gitignore`):
+- `android/keystore.properties` (ignorado) apunta al keystore `.jks` guardado **fuera del repo** (carpeta `DiptoKill-Cuidemonos-keystore`) e incluye alias y contraseñas. **Respaldar el `.jks` y las contraseñas en un lugar seguro**: si se pierden no se pueden recuperar y no se podría actualizar la app.
+- `android/release.properties` (ignorado) contiene `backendUrl` (HTTPS del Funnel) y `appApiKey` (la `APP_API_KEY` del backend). Se pueden pasar también como variables de entorno `backendUrl`/`appApiKey`.
+
+Pasos (desde `android`, con `JAVA_HOME` apuntando al JBR de Android Studio):
+```powershell
+$env:JAVA_HOME = "C:\Program Files\Android\Android Studio\jbr"
+.\gradlew.bat :app:bundleRelease      # AAB firmado en app\build\outputs\bundle\release\app-release.aab
+.\gradlew.bat :app:assembleRelease    # APK release para probar en emulador/teléfono
+```
+- En release, `AppConfig` lee `BACKEND_URL` y `API_KEY` desde `BuildConfig` (generados por `build.gradle.kts`); `ConnectionStore` ignora lo guardado en preferencias y la UI **oculta el botón y diálogo «Servidor»**.
+- Si faltan `backendUrl`/`appApiKey` o la firma, la tarea `bundleRelease` falla con un mensaje claro.
+- Verificar la firma: `jarsigner -verify -verbose -certs app-release.aab` (el certificado es autofirmado, es lo esperado).
+- `versionCode`/`versionName` se incrementan en `android/app/build.gradle.kts` antes de cada envío a Play.
+- Las capturas de la ficha (`store/screenshots/`) se toman del **APK release** (sin «Servidor»); después ejecutar `python store/make_assets.py` para regenerar el gráfico destacado.

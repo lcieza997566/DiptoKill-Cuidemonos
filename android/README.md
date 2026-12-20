@@ -3,7 +3,8 @@
 1. Abrir la carpeta `android` en Android Studio (versión con AGP 9.x) y sincronizar Gradle.
 2. Ejecutar `app` en el teléfono (depuración por USB o WiFi).
 3. En la app, tocar **Servidor** → pegar la URL pública del backend (Tailscale Funnel) y la `APP_API_KEY` → **Probar conexión** → Guardar.
-   (También se pueden dejar en `AppConfig.kt`, pero lo cargado desde la app queda guardado en el teléfono.)
+   (En debug también se pueden dejar vacías y cargarlas desde la app; en **release** la URL y la clave se embeben desde `android/release.properties` vía `BuildConfig` y el botón «Servidor» no se muestra.)
+4. Para el AAB firmado de Play ver `docs/07_GENERAR_EL_APK.md` (sección «Compilar release»): requiere `android/keystore.properties` y `android/release.properties`, ambos ignorados por git.
 
 Módulos: `:app` (pantallas y red) y `:core:domain` (Kotlin puro y con pruebas: calculadora de dosis según el rótulo, armado de packs, lectura del tablero, validación del cliente).
 Pruebas del dominio: `./gradlew :core:domain:test`
