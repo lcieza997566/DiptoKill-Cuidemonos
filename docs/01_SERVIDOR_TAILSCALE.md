@@ -1,6 +1,15 @@
-# Servidor con Tailscale Funnel (etapa de prueba)
+# Servidor con Tailscale Funnel
 
-## Qué es y qué límites tiene
+## Producción actual (20/12/2026)
+- **Equipo:** Samsung 2012 `pincen2` (Debian 13, OpenSSH 10.0p2), tailnet `taila4ec5e.ts.net`, IP Tailscale `100.93.255.73`, usuario Linux `lucio`.
+- **URL pública (Funnel):** `https://pincen2.taila4ec5e.ts.net` → `http://127.0.0.1:8000` (HTTPS 443).
+- **Servicio:** `systemd --user` `diptokill-backend.service` (habilitado, `Restart=on-failure`), directorio `/home/lucio/.copilot/repos/copilot-worktrees/DiptoKill-Cuidemonos/diptokillbt-lucio-fluffy-train/backend`, rama `deploy/produccion` (sigue `origin/main`).
+- **Datos:** `.env` enlazado a `/home/lucio/.config/diptokill/backend.env`; SQLite en `/home/lucio/.local/share/diptokill/data/diptokill.db`; backups en `/home/lucio/.local/share/diptokill/backups/`.
+- **Acceso desde la PC de desarrollo:** nodo compartido por Tailscale + OpenSSH con clave (`ssh -i C:\Users\dipto\.ssh\juana-manso-ed25519 lucio@100.93.255.73`). Tailscale SSH quedó desactivado en el Samsung.
+- **Comandos útiles:** `systemctl --user status diptokill-backend.service`, `journalctl --user -u diptokill-backend.service -n 50 --no-pager`, `tailscale funnel status`.
+- **Verificación (20/12/2026):** `/health`, `/privacidad`, `/eliminar-datos`, `/legal`, `/legal.css` → 200; `/v1/catalog` con `APP_API_KEY` → 200 y sin clave → 401; webhook de Mercado Pago sin firma → 401; token de producción de Mercado Pago válido (`/users/me` → 200, `site_id MLA`).
+
+## Qué es y qué límites tiene (etapa de prueba)
 Funnel publica un servicio de tu notebook en internet con HTTPS y un nombre `*.ts.net`. Según su documentación solo
 admite los puertos 443, 8443 y 10000, exige HTTPS y tiene límites de ancho de banda no configurables; además figuraba como beta.
 Alcanza para probar con tu celular y con pocos clientes. No es un servidor de producción: si la notebook se apaga, entra en reposo
