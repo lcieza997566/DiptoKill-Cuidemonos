@@ -57,11 +57,18 @@ Capturas: `01-inicio` (Inicio), `02-tienda` (Tienda), `03-calculadora` (Calculad
 - `site/eliminar-datos.html` — Eliminación de datos.
 - `site/index.html` — índice y `site/legal.css` — estilos.
 - El backend también las sirve en `/privacidad`, `/eliminar-datos`, `/legal`, `/legal.css` (y alias `.html`).
-- URL de Política de Privacidad y URL de eliminación de datos para Play Console: pendientes de publicación
-  (GitHub Pages desde la carpeta `/site` de la rama `main` o URL del Funnel del backend).
+- **Publicadas en GitHub Pages** (workflow `.github/workflows/pages.yml`):
+  - https://lcieza997566.github.io/DiptoKill-Cuidemonos/privacidad.html
+  - https://lcieza997566.github.io/DiptoKill-Cuidemonos/eliminar-datos.html
+- Cargadas en Play Console: URL de Política de Privacidad (Contenido de la aplicación) y URL de eliminación de datos (Seguridad de los datos).
 
 ## Datos de contacto de la ficha (Play Console → Configuración de la tienda)
 - Email: `info@laboratoriospincen.com.ar`
 - Teléfono: `+5491171102222`
-- Sitio web: `ventas.diptokill-bt.com.ar`
-- Estado: cargados en el diálogo de Play Console; **no publicados** (falta confirmar «Guardar y publicar»).
+- Sitio web: `https://ventas.diptokill-bt.com.ar`
+- Estado: **publicados** el 20/12/2026 («Cambio publicado»).
+
+## Estado en Play Console (20/12/2026)
+- **Seguridad de los datos**: los 5 pasos completados y guardados como **borrador** (8 tipos: Nombre, Email, Dirección, Número de teléfono, Otra información, Historial de compras, Interacciones con la aplicación, IDs de dispositivo o de otro tipo; todos «Se recogen», no se comparten, no temporales, necesarios).
+- **Ficha de Play Store predeterminada (es-419)**: textos cargados (27/30, 79/80, 1522/4000), declaración de recursos de IA «No etiquetar recursos», ícono `store/icon-512.png`, gráfico destacado `store/feature-graphic-1024x500.png` y 6 capturas de teléfono (1080×1920). **Guardada como borrador**, sin enviar a revisión.
+- Las capturas actuales son del build debug (muestran «Servidor»): recapturar en release antes de revisar.
