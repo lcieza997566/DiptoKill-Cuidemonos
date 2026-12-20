@@ -1,0 +1,37 @@
+name: Publicar páginas legales en GitHub Pages
+
+# Publica la carpeta site/ (Política de Privacidad y Eliminación de datos) como sitio estático.
+# Play Console exige URLs HTTPS públicas y estables:
+#   https://lcieza997566.github.io/DiptoKill-Cuidemonos/privacidad.html
+#   https://lcieza997566.github.io/DiptoKill-Cuidemonos/eliminar-datos.html
+on:
+  push:
+    branches: [main]
+    paths:
+      - "site/**"
+      - ".github/workflows/pages.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+      - id: deployment
+        uses: actions/deploy-pages@v4
