@@ -1,7 +1,10 @@
 import hashlib
 import hmac
 import smtplib
+import time
+from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
+from threading import Barrier
 
 import httpx
 
@@ -33,8 +36,10 @@ class FakeMP:
 
 
 def settings(**kw):
-    return Settings(app_api_key="APPKEY", admin_api_key="ADMINKEY", public_base_url="https://pc.tail1234.ts.net",
-                    mp_access_token="TOKEN-SECRETO", mp_webhook_secret=SECRET, **kw)
+    values = {"app_api_key": "APPKEY", "admin_api_key": "ADMINKEY", "public_base_url": "https://pc.tail1234.ts.net",
+              "mp_access_token": "TOKEN-SECRETO", "mp_webhook_secret": SECRET}
+    values.update(kw)
+    return Settings(**values)
 
 
 def sign(data_id, request_id="req-123", ts="1742505638683", secret=SECRET):
@@ -87,6 +92,36 @@ def test_checkout_is_created_once_and_failure_does_not_lose_the_order(client, en
     use(FakeMP())                                                              # Mercado Pago vuelve: se puede reintentar
     ok = client.post(f"/v1/orders/{bad['code']}/mercadopago", headers={**H, "X-Order-Token": bad["access_token"]}).json()
     assert ok["payment"]["checkout_url"]
+
+
+def test_concurrent_checkout_retries_create_one_preference(client, env):
+    use(None)
+    o = new_mp_order(client)
+
+    class SlowMP(FakeMP):
+        def create_preference(self, order):
+            time.sleep(0.05)
+            return super().create_preference(order)
+
+    fake = SlowMP()
+    use(fake)
+    start = Barrier(3)
+
+    def retry():
+        start.wait()
+        return client.post(
+            f"/v1/orders/{o['code']}/mercadopago",
+            headers={**H, "X-Order-Token": o["access_token"]},
+        )
+
+    with ThreadPoolExecutor(max_workers=2) as pool:
+        requests = [pool.submit(retry) for _ in range(2)]
+        start.wait()
+        responses = [request.result() for request in requests]
+
+    assert all(response.status_code == 200 for response in responses)
+    assert fake.preferences == [o["code"]]
+    assert responses[0].json()["payment"]["checkout_url"] == responses[1].json()["payment"]["checkout_url"]
 
 
 def test_retry_needs_the_order_token_and_a_pending_mercadopago_order(client, env):
@@ -145,6 +180,11 @@ def test_forged_or_unsigned_notification_is_rejected(client, env):
     assert post_hook(client, signed=False).status_code == 401
     r = client.post("/webhooks/mercadopago?data.id=987654321&type=payment", headers={**sign("987654321", secret="clave-robada")})
     assert r.status_code == 401
+
+
+def test_webhook_is_disabled_without_secret(client, env):
+    use(FakeMP(payment=payment_for("DK-AAAAAA", 1)), settings(mp_webhook_secret=""))
+    assert post_hook(client, signed=False).status_code == 503
 
 
 def test_amount_mismatch_never_marks_paid(client, env):

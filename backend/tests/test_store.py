@@ -33,6 +33,19 @@ def test_catalog_endpoint_and_api_key(client):
     assert set(body["shipping"]) == {"caba_gba", "interior"}
 
 
+def test_missing_api_key_disables_protected_routes_but_keeps_public_pages(client, env):
+    from app import main
+    from app.settings import Settings
+
+    unconfigured = Settings(database_url=env.database_url, app_api_key="", admin_api_key="ADMINKEY")
+    main.app.dependency_overrides[main.get_settings] = lambda: unconfigured
+    assert client.get("/v1/catalog").status_code == 503
+    assert client.get("/v1/catalog", headers=H).status_code == 503
+    assert client.get("/health").status_code == 200
+    assert client.get("/v1/privacy").status_code == 200
+    assert client.get("/pago/exito").status_code == 200
+
+
 def test_create_order_computes_total_on_the_server_and_returns_payment_and_whatsapp(client, env):
     r = client.post("/v1/orders", json=order_payload(), headers=H)
     assert r.status_code == 201

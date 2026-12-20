@@ -15,6 +15,9 @@ tablero del BEN en caché y panel de administración de pedidos.
 Al arrancar imprime si encontró el `.env` y qué claves tiene (solo OK/FALTA). `http://127.0.0.1:8000/docs` muestra la API.
 Generar una clave: `python -c "import secrets; print(secrets.token_urlsafe(32))"`
 
+`APP_API_KEY` es obligatoria: si falta, las rutas protegidas de la API responden `503` (una clave incorrecta responde `401`).
+`MP_WEBHOOK_SECRET` también es obligatoria para procesar avisos de pago; si falta, el webhook responde `503`, y una firma inválida responde `401`. `/health`, `/v1/privacy` y las páginas públicas de retorno de Checkout siguen disponibles sin estas claves.
+
 ## Publicar con Tailscale Funnel (ver `docs/01_SERVIDOR_TAILSCALE.md`)
     tailscale funnel --bg 8000
 La URL pública (`https://<equipo>.<red>.ts.net`) es la que se carga en la app, en «Servidor».

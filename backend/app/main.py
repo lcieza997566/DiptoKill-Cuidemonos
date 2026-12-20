@@ -4,8 +4,10 @@ import csv
 import html
 import io
 import secrets
-from contextlib import asynccontextmanager
+from _thread import LockType
+from contextlib import asynccontextmanager, contextmanager
 from functools import lru_cache
+from threading import Lock
 from typing import Any
 
 from fastapi import Depends, FastAPI, Header, HTTPException, Query, Request
@@ -65,7 +67,9 @@ def get_db(factory=Depends(get_session_factory)):
 
 
 def require_app_key(x_api_key: str = Header(default=""), s: Settings = Depends(get_settings)) -> None:
-    if s.app_api_key and not secrets.compare_digest(x_api_key, s.app_api_key):
+    if not s.app_api_key:
+        raise HTTPException(503, "La API no está configurada (falta APP_API_KEY).")
+    if not secrets.compare_digest(x_api_key, s.app_api_key):
         raise HTTPException(401, "No autorizado.")
 
 
@@ -92,8 +96,8 @@ async def lifespan(_: FastAPI):
     st = _status(s)
     print(f"[DiptoKill] .env: {ENV_PATH} -> {'encontrado' if st['env_file_found'] else 'NO ENCONTRADO (se usan valores por defecto)'}")
     ok = lambda v, no="FALTA": "OK" if v else no  # noqa: E731
-    print(f"[DiptoKill] APP_API_KEY: {ok(st['app_api_key_set'], 'FALTA (API abierta)')} | ADMIN_API_KEY: {ok(st['admin_api_key_set'], 'FALTA (panel deshabilitado)')}")
-    print(f"[DiptoKill] Mercado Pago -> MP_ACCESS_TOKEN: {ok(st['mercadopago_token_set'])} | MP_WEBHOOK_SECRET: {ok(st['mercadopago_webhook_secret_set'], 'FALTA (se valida igual contra la API)')} | PUBLIC_BASE_URL https: {ok(st['public_base_url_https'])}")
+    print(f"[DiptoKill] APP_API_KEY: {ok(st['app_api_key_set'], 'FALTA (API deshabilitada)')} | ADMIN_API_KEY: {ok(st['admin_api_key_set'], 'FALTA (panel deshabilitado)')}")
+    print(f"[DiptoKill] Mercado Pago -> MP_ACCESS_TOKEN: {ok(st['mercadopago_token_set'])} | MP_WEBHOOK_SECRET: {ok(st['mercadopago_webhook_secret_set'], 'FALTA (webhook deshabilitado)')} | PUBLIC_BASE_URL https: {ok(st['public_base_url_https'])}")
     print(f"[DiptoKill] Aviso por email de pedidos: {ok(st['email_notifications'], 'no configurado')}")
     yield
 
@@ -223,27 +227,54 @@ def _order_out(order: Order, s: Settings, token: str | None = None) -> dict:
     return out
 
 
+_checkout_locks_guard = Lock()
+_checkout_locks: dict[str, tuple[LockType, int]] = {}
+
+
+@contextmanager
+def _checkout_lock(code: str):
+    with _checkout_locks_guard:
+        lock, users = _checkout_locks.get(code, (Lock(), 0))
+        _checkout_locks[code] = (lock, users + 1)
+    acquired = False
+    try:
+        lock.acquire()
+        acquired = True
+        yield
+    finally:
+        if acquired:
+            lock.release()
+        with _checkout_locks_guard:
+            lock, users = _checkout_locks[code]
+            if users == 1:
+                del _checkout_locks[code]
+            else:
+                _checkout_locks[code] = (lock, users - 1)
+
+
 def _ensure_checkout(db: Session, order: Order, client) -> str | None:
     """Crea (una sola vez) la preferencia de pago de Mercado Pago. Si falla, el pedido queda igual y se puede reintentar."""
     if order.payment_method != "mercadopago":
         return None
-    if order.mp_init_point:
-        return order.mp_init_point
-    if client is None:
-        order.payment_note = "El cobro con Mercado Pago todavía no está configurado en el servidor."
+    with _checkout_lock(order.code):
+        db.refresh(order)
+        if order.mp_init_point:
+            return order.mp_init_point
+        if client is None:
+            order.payment_note = "El cobro con Mercado Pago todavía no está configurado en el servidor."
+            db.commit()
+            return None
+        try:
+            pref = client.create_preference(order)
+        except mp.MercadoPagoError as exc:
+            order.payment_note = str(exc)[:160]
+            db.commit()
+            return None
+        order.mp_preference_id = str(pref.get("id", ""))
+        order.mp_init_point = str(pref.get("init_point", ""))[:400]
+        order.payment_note = ""
         db.commit()
-        return None
-    try:
-        pref = client.create_preference(order)
-    except mp.MercadoPagoError as exc:
-        order.payment_note = str(exc)[:160]
-        db.commit()
-        return None
-    order.mp_preference_id = str(pref.get("id", ""))
-    order.mp_init_point = str(pref.get("init_point", ""))[:400]
-    order.payment_note = ""
-    db.commit()
-    return order.mp_init_point or None
+        return order.mp_init_point or None
 
 
 @app.post("/v1/orders", status_code=201)
@@ -306,6 +337,8 @@ def post_event(body: EventIn, db: Session = Depends(get_db), _: None = Depends(r
 @app.post("/webhooks/mercadopago")
 async def mercadopago_webhook(request: Request, db: Session = Depends(get_db), s: Settings = Depends(get_settings), client=Depends(get_mp_client)):
     """Aviso de pago. No se confía en el aviso: se valida la firma y se consulta el pago a la API de Mercado Pago."""
+    if not s.mp_webhook_secret:
+        raise HTTPException(503, "El webhook no está configurado (falta MP_WEBHOOK_SECRET).")
     if client is None:
         raise HTTPException(503, "Mercado Pago no está configurado.")
     data_id = request.query_params.get("data.id", "")
@@ -317,7 +350,7 @@ async def mercadopago_webhook(request: Request, db: Session = Depends(get_db), s
             topic = topic or str(body.get("type", ""))
         except Exception:  # noqa: BLE001 - cuerpo ausente o no JSON
             pass
-    if s.mp_webhook_secret and not mp.verify_signature(
+    if not mp.verify_signature(
         s.mp_webhook_secret, request.headers.get("x-signature", ""), request.headers.get("x-request-id", ""), data_id
     ):
         raise HTTPException(401, "Firma inválida.")
