@@ -9,7 +9,7 @@ from functools import lru_cache
 from typing import Any
 
 from fastapi import Depends, FastAPI, Header, HTTPException, Query, Request
-from fastapi.responses import HTMLResponse, PlainTextResponse
+from fastapi.responses import HTMLResponse, PlainTextResponse, Response
 from starlette.concurrency import run_in_threadpool
 from pydantic import BaseModel, Field
 from sqlalchemy import func, select
@@ -146,6 +146,35 @@ def post_quote(body: QuoteIn, _: None = Depends(require_app_key)):
 def privacy(s: Settings = Depends(get_settings)):
     return {"version": s.privacy_version, "text": PRIVACY_TEXT.format(company=s.company_name, cuit=s.company_cuit),
             "controller": {"name": s.company_name, "cuit": s.company_cuit}}
+
+
+# Páginas legales en HTML (mismo contenido que site/, que se publica en GitHub Pages).
+SITE_DIR = ENV_PATH.parent.parent / "site"
+
+
+@app.get("/legal", response_class=HTMLResponse, include_in_schema=False)
+@app.get("/privacidad", response_class=HTMLResponse)
+@app.get("/privacidad.html", response_class=HTMLResponse, include_in_schema=False)
+@app.get("/eliminar-datos", response_class=HTMLResponse)
+@app.get("/eliminar-datos.html", response_class=HTMLResponse, include_in_schema=False)
+def legal_page(request: Request):
+    """Política de privacidad y eliminación de datos para publicar en la ficha de Play Store."""
+    filename = "index.html" if request.url.path == "/legal" else {
+        "/privacidad": "privacidad.html", "/privacidad.html": "privacidad.html",
+        "/eliminar-datos": "eliminar-datos.html", "/eliminar-datos.html": "eliminar-datos.html",
+    }.get(request.url.path, "")
+    path = SITE_DIR / filename
+    if not filename or not path.is_file():
+        raise HTTPException(404, "Página no encontrada.")
+    return HTMLResponse(path.read_text(encoding="utf-8"))
+
+
+@app.get("/legal.css", include_in_schema=False)
+def legal_css():
+    path = SITE_DIR / "legal.css"
+    if not path.is_file():
+        raise HTTPException(404, "Página no encontrada.")
+    return Response(path.read_text(encoding="utf-8"), media_type="text/css; charset=utf-8")
 
 
 class CustomerIn(BaseModel):

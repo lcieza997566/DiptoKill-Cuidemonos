@@ -87,11 +87,25 @@ def test_admin_endpoints_status_csv_and_anonymize(client):
     assert "María" not in csv_text and "maria@example.com" not in csv_text
     after = client.get("/admin/orders", headers=A).json()[0]
     assert after["customer"] == "ANONIMIZADO ANONIMIZADO" and after["total"] == 12765 and after["anonymized"] is True
+    assert "Ranelagh" not in after["address"] and "Buenos Aires" not in after["address"] and after["email"] == "anonimizado@invalid"
 
 
 def test_privacy_text_names_the_controller(client):
     p = client.get("/v1/privacy").json()
     assert "30-70923985-2" in p["text"] and "Laboratorios Pincen S.A." in p["text"] and "mayor de 18" in p["text"]
+
+
+def test_legal_pages_are_served_as_html(client):
+    priv = client.get("/privacidad")
+    assert priv.status_code == 200 and priv.headers["content-type"].startswith("text/html")
+    assert "Política de Privacidad" in priv.text and "30-70923985-2" in priv.text and "info@laboratoriospincen.com.ar" in priv.text
+    assert client.get("/privacidad.html").status_code == 200
+    dele = client.get("/eliminar-datos")
+    assert dele.status_code == 200 and "DK-XXXXXX" in dele.text and "5 días hábiles" in dele.text
+    assert client.get("/eliminar-datos.html").status_code == 200
+    css = client.get("/legal.css")
+    assert css.status_code == 200 and css.headers["content-type"].startswith("text/css") and "--verde" in css.text
+    assert client.get("/legal").status_code == 200
 
 
 def test_events_and_funnel(client):

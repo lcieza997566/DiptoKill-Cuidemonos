@@ -1,21 +1,67 @@
-# Ficha de Google Play (borrador)
+# Ficha de Google Play — textos definitivos
 
-**Nombre (≤30):** DiptoKill Cuidémonos Dengue
-**Nombre en el teléfono:** DiptoKill-Cuidémonos del Dengue
+App: **Cuidémonos del Dengue** (`ar.com.diptokill.cuidemonos`).
+Idioma de la ficha: **Español (Latinoamérica) (es-419)**. Categoría: **Compras**.
+Recursos gráficos en `store/` (se generan con `python store/make_assets.py`).
 
-**Descripción breve (≤80):**
+## Nombre de la app (≤30)
+**DiptoKill Cuidémonos Dengue** (27 caracteres)
+
+## Nombre en el teléfono (≤30)
+**DiptoKill-Cuidémonos del Dengue** (30)
+
+## Descripción breve (≤80)
+```
 Control de larvas de mosquito en tu hogar: tienda, calculadora y datos del BEN.
+```
+(79 caracteres)
 
-**Descripción completa:**
-DiptoKill-Cuidémonos del Dengue reúne en un solo lugar herramientas para el control doméstico de larvas de mosquito, con el insecticida biológico DiptoKill-Bt® de Laboratorios Pincén.
+## Descripción completa (≤4000)
+```
+Cuidémonos del Dengue reúne en un solo lugar las herramientas para el control doméstico de larvas de mosquito, con DiptoKill-Bt® de Laboratorios Pincen.
 
-• Tienda: comprá el gotero de 30 cc y los packs, con envío por Correo Argentino.
-• Calculadora: decinos cuántos recipientes con agua tenés y calculamos cuántos goteros necesitás.
-• Tablero: casos de dengue por provincia, tomados del Boletín Epidemiológico Nacional del Ministerio de Salud.
-• Pedido simple: confirmás tu compra y lo enviás por WhatsApp.
+• TIENDA: comprá el gotero de 30 cc de DiptoKill-Bt®, el Pack Dúo Hogar, el Pack Consorcio y Comunitario o el Kit Integral. Elegí envío a CABA y GBA o al interior del país, y pagá con Mercado Pago o por transferencia bancaria (con descuento).
+• CALCULADORA DE DOSIS: contá cuántos lugares de tu casa juntan agua (macetas, rejillas, canaletas, floreros, piletas) y te estimamos cuántos goteros necesitás para la temporada, con la dosis del rótulo.
+• TABLERO DEL BEN: consultá los casos de dengue notificados en el país y por provincia, según el Boletín Epidemiológico Nacional del Ministerio de Salud de la Nación.
+• PEDIDO SIMPLE: completás tus datos, confirmás el pedido y lo seguís desde la app. Podés enviar el resumen por WhatsApp.
 
-DiptoKill-Bt® es un insecticida biológico (Bacillus thuringiensis israelensis) para larvas de mosquitos. Venta libre. Leer la etiqueta antes de usar. Mantener fuera del alcance de los niños.
+DiptoKill-Bt® es un insecticida biológico a base de Bacillus thuringiensis israelensis (Bti) 0,6 %, formulado para el control de larvas de Aedes aegypti. Venta libre. Industria Argentina. Leer la etiqueta antes de usar. Mantener fuera del alcance de los niños y de los animales domésticos. Agitar antes de usar.
+
+La aplicación vende únicamente a mayores de 18 años. Los datos personales se tratan conforme a la Ley 25.326; podés consultar la política de privacidad y pedir la eliminación de tus datos.
 
 Los datos epidemiológicos son informativos y no reemplazan la consulta médica ni las indicaciones de las autoridades sanitarias.
+```
+(1522 caracteres)
 
-*Sobre tu texto original:* «Proveedor de estrategias modernas y verificadas para el control y prevención del dengue en ámbito doméstico» afirma «prevención» y «verificadas». Sin respaldo documental para esas dos palabras, Google Play o la autoridad sanitaria podrían objetarlas; por eso la versión de arriba habla de «control de larvas».
+Notas sobre el texto:
+- No usa «previene el dengue» ni «cura»: el producto controla **larvas** de mosquito.
+- No incluye afirmaciones de la tienda web que no están en el rótulo (muerte larvaria 8–24 h, cepas resistentes a permetrina, «certificados oficiales ANMAT»). Ver `04_PENDIENTES_DE_CONTENIDO_Y_NORMATIVA.md`.
+- La dosis citada es la del rótulo (2 a 4 cm³ / 40 a 80 gotas por 10 m²).
+
+## Recursos gráficos (`store/`)
+| Recurso | Archivo | Tamaño | Requisito Play |
+|---|---|---|---|
+| Ícono de la app | `store/icon-512.png` | 512×512 PNG | 512×512, ≤1 MB |
+| Gráfico destacado | `store/feature-graphic-1024x500.png` | 1024×500 PNG | 1024×500, JPEG/PNG ≤15 MB |
+| Capturas (mín. 2, máx. 8) | `store/screenshots/01-inicio.png` … `06-carrito.png` | 1080×1920 PNG (9:16) | 9:16 o 16:9, lados 320–3840 px, ≤8 MB |
+
+Capturas: `01-inicio` (Inicio), `02-tienda` (Tienda), `03-calculadora` (Calculadora con recomendación),
+`04-tablero` (Tablero BEN), `05-producto` (detalle Gotero 30 cc), `06-carrito` (carrito con envío y total).
+
+> Las capturas se tomaron del build debug contra un backend local y muestran el botón «Servidor» de
+> configuración (solo debug). En el build release ese botón se oculta; antes de enviar a revisión se
+> recapturan desde el APK/AAB release para que la ficha muestre la UI final.
+
+## Páginas legales (`site/`)
+- `site/privacidad.html` — Política de Privacidad.
+- `site/eliminar-datos.html` — Eliminación de datos.
+- `site/index.html` — índice y `site/legal.css` — estilos.
+- El backend también las sirve en `/privacidad`, `/eliminar-datos`, `/legal`, `/legal.css` (y alias `.html`).
+- URL de Política de Privacidad y URL de eliminación de datos para Play Console: pendientes de publicación
+  (GitHub Pages desde la carpeta `/site` de la rama `main` o URL del Funnel del backend).
+
+## Datos de contacto de la ficha (Play Console → Configuración de la tienda)
+- Email: `info@laboratoriospincen.com.ar`
+- Teléfono: `+5491171102222`
+- Sitio web: `ventas.diptokill-bt.com.ar`
+- Estado: cargados en el diálogo de Play Console; **no publicados** (falta confirmar «Guardar y publicar»).

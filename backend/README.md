@@ -35,9 +35,17 @@ La URL pública (`https://<equipo>.<red>.ts.net`) es la que se carga en la app, 
 | `POST /v1/events` | métricas anónimas del embudo |
 | `GET /admin/orders`, `/admin/orders.csv`, `/admin/funnel` | panel (header `X-Admin-Key`) |
 | `POST /admin/orders/{código}/status` | cambiar estado y cargar seguimiento |
-| `POST /admin/orders/{código}/anonymize` | derecho de supresión (Ley 25.326) |
+| `POST /admin/orders/{código}/anonymize` | derecho de supresión (Ley 25.326; borra también provincia) |
+| `GET /privacidad`, `/eliminar-datos`, `/legal` | páginas legales HTML (archivos de `site/`, sin clave) |
+| `GET /legal.css` | hoja de estilos de las páginas legales |
 
 Los precios y reglas de envío están en `data/catalog.json` (se editan sin tocar código; reiniciar el servidor).
+
+Las páginas legales se editan en `site/` (HTML + `legal.css` autocontenidos, sin recursos externos) y el backend
+las sirve tal cual. También se pueden publicar como sitio estático (GitHub Pages desde la carpeta `site/`).
+
+Variables de entorno opcionales: `ARBOVIRUS_UPSTREAM_URL` (por defecto la API de la tienda web),
+`ARBOVIRUS_CACHE_SECONDS`, `NOTIFY_EMAIL_TO`, `PUBLIC_BASE_URL`, `MP_ACCESS_TOKEN`, `MP_WEBHOOK_SECRET`.
 
 ## Copias de seguridad
     python tools\backup_db.py        (conserva las últimas 30 en `backups\`)

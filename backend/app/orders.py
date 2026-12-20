@@ -108,5 +108,5 @@ def create_order(db: Session, settings: Settings, payload: dict) -> tuple[Order,
 def anonymize(order: Order) -> None:
     """Derecho de supresion: borra los datos personales y conserva solo lo necesario para la contabilidad."""
     order.first_names, order.last_names, order.email, order.phone = "ANONIMIZADO", "ANONIMIZADO", "anonimizado@invalid", "0"
-    order.street = order.city = order.notes = order.tracking_code = ""
+    order.street = order.city = order.province = order.notes = order.tracking_code = ""
     order.postal_code, order.age, order.reminders_opt_in, order.anonymized = "", None, False, True
