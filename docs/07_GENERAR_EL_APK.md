@@ -25,6 +25,7 @@ El APK de depuración usa el identificador `ar.com.diptokill.cuidemonos.debug` y
 ## Compilar release (AAB firmado para Google Play)
 La firma y la configuración de producción **no están en git** (ver `.gitignore`):
 - `android/keystore.properties` (ignorado) apunta al keystore `.jks` guardado **fuera del repo** (carpeta `DiptoKill-Cuidemonos-keystore`) e incluye alias y contraseñas. **Respaldar el `.jks` y las contraseñas en un lugar seguro**: si se pierden no se pueden recuperar y no se podría actualizar la app.
+- **Clave de subida en Play (20/12/2026):** la app usa Play App Signing (Google firma las versiones publicadas); la clave de subida registrada era la del AAB `0.1.0 (1)` (SHA-1 `5B:47:2C:D7:25:55:54:C9:C3:1C:63:A5:61:A5:BC:BD:CE:CB:20:60`), distinta de `cuidemonos-upload.jks` (SHA-1 `92:6D:35:74:29:57:D6:D2:13:66:9B:4C:D4:7A:70:EC:61:3F:BF:65`). Se solicitó el cambio de clave de subida en Play Console (motivo «He perdido mi clave de subida») adjuntando `upload_certificate.pem`; Play la marca válida desde el **22/12/2026 22:56 ART**. Hasta esa fecha Play rechaza AAB firmados con la clave nueva; después se sube el AAB normalmente. No cancelar la solicitud.
 - `android/release.properties` (ignorado) contiene `backendUrl` (HTTPS del Funnel) y `appApiKey` (la `APP_API_KEY` del backend). Se pueden pasar también como variables de entorno `backendUrl`/`appApiKey`.
 
 Pasos (desde `android`, con `JAVA_HOME` apuntando al JBR de Android Studio):
